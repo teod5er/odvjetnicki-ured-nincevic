@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odvjetnički ured Ninčević – Split · mockup v5</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400,500&f[]=supreme@400,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* paleta s live stranice (Divi postavke) */
+    --gold:#C9A25B;
+    --gold-d:#A88444;
+    --ink:#0A0403;
+    --text:#2a2622;
+    --muted:#515156;
+    --cream:#F0E9DC;
+    --cream2:#F8F4EC;
+    --line:#E3DACA;
+    --dark:#14100D;
+    --serif:"Zodiak", Georgia, serif;
+    --sans:"Supreme", system-ui, -apple-system, sans-serif;
+    --wrap:1720px;
+    --pad:56px;
+    --npad:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:var(--ink)}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  section{padding:140px 0}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.01em}
+  h2{font-size:clamp(36px,3.8vw,62px);line-height:1.05;letter-spacing:-.02em;margin-bottom:56px}
+  .eyebrow{font-size:16px;color:var(--muted);margin-bottom:18px}
+
+  /* text link */
+  .link{display:inline-flex;align-items:center;gap:12px;font-size:17px;font-weight:500;color:var(--ink);padding-bottom:4px;border-bottom:1px solid var(--gold)}
+  .link svg{width:18px;height:18px;color:var(--gold)}
+  .link:hover{color:var(--gold-d)}
+  .on-dark .link{color:#fff}
+
+  /* header */
+  html{scroll-padding-top:120px}
+  header{position:fixed;top:16px;left:0;right:0;z-index:30;padding:0 calc(var(--pad) - var(--npad))}
+  .nav{max-width:calc(var(--wrap) - 2*var(--pad) + 2*var(--npad));margin:0 auto;padding:0 var(--npad);display:flex;align-items:center;justify-content:space-between;height:80px;gap:32px;position:relative;background:rgba(248,244,236,.62);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+  .logo img{height:36px;width:auto}
+  .nav ul{display:flex;gap:36px;list-style:none;font-size:17px;color:var(--ink)}
+  .nav ul a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:1px}
+  .lang{display:flex;gap:10px;font-size:16px;color:var(--muted)}
+  .lang b{color:var(--ink);font-weight:500}
+  .burger{display:none;background:none;border:0;width:44px;height:44px;margin-right:-9px;cursor:pointer}
+  .burger span{display:block;width:26px;height:1.5px;background:var(--ink);margin:7px auto}
+
+  /* hero */
+  .hero{position:relative;height:76vh;min-height:560px;max-height:900px;display:flex;align-items:flex-end;padding:0;background:var(--cream)}
+  .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+  .hero h1{color:var(--ink);font-weight:300;font-size:clamp(46px,6.4vw,124px);line-height:.98;letter-spacing:-.02em}
+
+  /* intro */
+  .intro{padding:120px 0 140px}
+  .intro .grid{display:grid;grid-template-columns:1fr 2fr;gap:48px}
+  .intro p,.who .txt p{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3vw,48px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin-bottom:48px;max-width:22em}
+
+  /* veliki blokovi teksta kao dizajn element */
+  .statement{padding:176px 0}
+  .statement p{font-family:var(--serif);font-weight:300;font-size:clamp(46px,7.2vw,148px);line-height:1;letter-spacing:-.03em;color:var(--ink)}
+  .statement p span{color:var(--gold-d)}
+  .statement.dark{background:var(--dark)}
+  .statement.dark p{color:#fff}
+  .statement.first{padding:160px 0 176px}
+  .statement .sub{margin-top:96px}
+  .statement .sub .eyebrow{margin:0 0 16px}
+  .statement .sub .lead{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,34px);line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin-bottom:36px;max-width:28em}
+  .statement .by{margin-top:48px;font-size:17px;color:var(--muted)}
+
+  /* services cards */
+  .services{background:var(--cream2)}
+  /* carousel */
+  .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:56px}
+  .shead h2{margin-bottom:0}
+  .arrows{display:flex;gap:8px;flex:none}
+  .arrows button{width:60px;height:60px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+  .arrows button:hover{border-color:var(--ink)}
+  .arrows button:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+  .arrows svg{width:22px;height:22px}
+  .cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*24px) / 3.4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .cards::-webkit-scrollbar{display:none}
+  .cards .card{scroll-snap-align:start}
+  .cards{cursor:grab;user-select:none}
+  .cards.dragging{cursor:grabbing;scroll-snap-type:none}
+  .cards img,.cards a{-webkit-user-drag:none}
+  .cards img{pointer-events:none}
+  .cbar{height:2px;background:var(--line);margin-top:32px;position:relative}
+  .cbar i{position:absolute;top:0;bottom:0;left:0;background:var(--ink)}
+  .card{background:#fff;display:flex;flex-direction:column}
+  .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--cream)}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card .cb{padding:28px 32px 34px}
+  .card .no{font-size:15px;color:var(--gold-d)}
+  .card h3{font-size:clamp(28px,2.5vw,42px);line-height:1.05;letter-spacing:-.015em}
+  .card p{font-size:17px;color:var(--muted);margin-top:16px;max-width:24em}
+  .card:hover{background:var(--ink)}
+  .card:hover h3,.card:hover p{color:#fff}
+  .card:hover .no{color:var(--gold)}
+  .services .more{margin-top:56px}
+
+  /* counters */
+  .who.facts{padding-top:0}
+  .who.facts .grid{margin-top:0}
+  .who .grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .count{padding:40px 32px 0 0}
+  .count + .count{padding-left:32px}
+  .count b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(84px,10vw,168px);line-height:1;color:var(--ink);letter-spacing:-.03em}
+  .count span{display:block;margin-top:14px;font-size:18px;color:var(--muted)}
+  .who .txt{margin-top:96px}
+
+  /* split profile */
+  .profile{background:#fff}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+  .split img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .split h2{margin-bottom:24px}
+  .split .lead{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.2vw,36px);line-height:1.22;letter-spacing:-.01em;color:var(--ink);margin-bottom:32px}
+  .split p{margin-bottom:20px;font-size:19px}
+
+  /* timeline */
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative}
+  .tl-item .y{font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.8vw,60px);line-height:1;color:var(--ink);height:72px;display:flex;align-items:flex-end}
+  .tl-item .dot{width:11px;height:11px;border-radius:50%;background:var(--gold);margin:11px 0 32px}
+  .tl-item h4{font-family:var(--sans);font-weight:500;font-size:19px;color:var(--ink);margin-bottom:8px;letter-spacing:0}
+  .tl-item p{font-size:16px;color:var(--muted)}
+
+  /* values */
+  .values{background:var(--dark);color:#c9c1b4}
+  .values h2{color:#fff}
+  .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+  .val{padding-top:0}
+  .val h3{color:#fff;font-size:clamp(26px,2.5vw,40px);line-height:1.08;letter-spacing:-.015em;margin-bottom:20px}
+  .val p{font-size:18px}
+
+  /* faq */
+  .faq .grid > div{max-width:1100px}
+  details + details{margin-top:4px}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:32px 0;font-family:var(--serif);font-size:clamp(22px,2.2vw,34px);line-height:1.2;color:var(--ink)}
+  summary::-webkit-details-marker{display:none}
+  summary .pm{flex:none;width:22px;height:22px;position:relative}
+  summary .pm::before,summary .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--gold-d)}
+  summary .pm::after{transform:rotate(90deg)}
+  details[open] summary .pm::after{transform:rotate(0)}
+  details p{padding:0 60px 36px 0;max-width:40em;font-size:19px}
+
+  /* insights */
+  .insights{background:var(--cream2)}
+  .igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .post{background:#fff;display:flex;flex-direction:column}
+  .post .ph{aspect-ratio:3/2;overflow:hidden;background:var(--cream)}
+  .post .ph img{width:100%;height:100%;object-fit:cover}
+  .post .body{padding:28px 30px 34px}
+  .post .meta{font-size:15px;color:var(--muted);margin-bottom:12px}
+  .post h3{font-size:clamp(23px,2vw,32px);line-height:1.12;letter-spacing:-.01em}
+  .post:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:6px}
+  .insights .more{margin-top:56px}
+
+  /* contact: velika, prijateljska forma */
+  .contact{background:var(--cream);padding:160px 0}
+  .contact .big{font-family:var(--serif);font-weight:300;font-size:clamp(50px,6.6vw,116px);line-height:.98;color:var(--ink);letter-spacing:-.02em}
+  .contact .big span{color:var(--gold-d)}
+  .contact .lead{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2vw,32px);line-height:1.3;color:var(--ink);max-width:28em;margin:32px 0 72px}
+  form{display:grid;gap:40px;background:#fff;padding:64px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .f{display:grid;gap:12px;align-content:start}
+  .f label,.flabel{font-size:19px;font-weight:500;color:var(--ink)}
+  .f small{font-size:16px;color:var(--muted);font-weight:400}
+  .f input,.f textarea{font:inherit;font-size:22px;color:var(--ink);background:var(--cream2);border:1px solid transparent;border-radius:0;padding:22px 24px;outline:none;width:100%}
+  .f input::placeholder,.f textarea::placeholder{color:#9b958c}
+  .f input:focus,.f textarea:focus{border-color:var(--gold);background:#fff}
+  .f textarea{resize:vertical;min-height:200px;line-height:1.5}
+  .fend{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-top:8px}
+  .consent{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:var(--muted);max-width:34em}
+  .consent input{margin-top:5px;width:20px;height:20px;accent-color:var(--gold-d);flex:none}
+  .submit{display:inline-flex;align-items:center;gap:16px;background:var(--gold);color:var(--ink);border:0;font:inherit;font-weight:500;font-size:21px;padding:24px 44px;cursor:pointer}
+  .submit:hover{background:var(--ink);color:#fff}
+  .submit svg{width:20px}
+  .cways{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+  .cway{background:#fff;padding:36px 40px;display:block}
+  .cway small{display:block;font-size:16px;color:var(--muted);margin-bottom:10px}
+  .cway b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.8vw,30px);line-height:1.2;color:var(--ink)}
+  a.cway:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:6px}
+
+  /* footer */
+  footer{background:var(--dark);color:#c9c1b4;padding:96px 0 32px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:80px}
+  footer .logo img{height:36px;margin-bottom:28px;filter:brightness(0) invert(1)}
+  footer h4{color:#fff;font-size:clamp(32px,3.6vw,60px);line-height:1.02;letter-spacing:-.02em}
+  footer h4 i{color:var(--gold);font-style:normal}
+  footer .col{display:grid;gap:6px;align-content:start;font-size:18px}
+  footer .col a:hover{color:var(--gold)}
+  .flegal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:8px;font-size:15px}
+  .flegal nav{display:flex;gap:24px}
+  .flegal a:hover{color:var(--gold)}
+
+  .mock-badge{position:fixed;right:16px;bottom:16px;z-index:50;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:8px 12px;font-size:13px}
+
+  @media (max-width:1080px){
+    :root{--pad:28px}
+    section{padding:100px 0}
+    .nav ul,.lang{display:none}
+    .burger{display:block}
+    .nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:88px;left:0;right:0;background:rgba(248,244,236,.85);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:8px var(--npad) 24px;font-family:var(--serif);font-size:32px}
+    .nav.open ul a{display:block;padding:12px 0}
+    .frow,.cways{grid-template-columns:1fr}
+    form{padding:40px 32px}
+    .contact .grid{gap:64px}
+    .igrid{grid-template-columns:1fr 1fr}
+    .cards{grid-auto-columns:calc((100% - 24px) / 2.2)}
+    .split{grid-template-columns:1fr;gap:56px}
+    .split img{aspect-ratio:16/11}
+    .tl{grid-template-columns:1fr 1fr;row-gap:56px}
+    .vgrid{grid-template-columns:1fr;gap:40px}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .fgrid > :first-child{grid-column:1/-1}
+  }
+  @media (max-width:640px){
+    :root{--pad:20px}
+    body{font-size:16px}
+    section{padding:80px 0}
+    :root{--npad:14px}
+    header{top:10px}
+    .nav{height:66px}
+    .nav.open ul{top:74px}
+    .logo img{height:28px}
+    .hero{height:64vh;min-height:440px}
+    .hero .wrap{padding-bottom:40px}
+    .igrid,.tl,.fgrid{grid-template-columns:1fr}
+    .cards{grid-auto-columns:82%;gap:16px}
+    .arrows button{width:48px;height:48px}
+    form{padding:28px 20px;gap:32px}
+    .f input,.f textarea{font-size:19px;padding:18px}
+    .submit{width:100%;justify-content:center}
+    .contact{padding:96px 0}
+    .card .cb{padding:22px 22px 26px}
+    .who .grid{grid-template-columns:1fr}
+    .count + .count{padding-left:0;margin-top:32px}
+    .count{padding-right:0}
+    details p{padding-right:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav" id="nav">
+    <a href="#top" class="logo"><img src="img/logo.png" alt="Odvjetnički ured Ninčević"></a>
+    <ul>
+      <li><a href="#usluge">Usluge</a></li>
+      <li><a href="#ured">Ured</a></li>
+      <li><a href="#pitanja">Pitanja</a></li>
+      <li><a href="#clanci">Članci</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <div class="lang"><b>HR</b><a href="#">EN</a></div>
+    <button class="burger" aria-label="Izbornik" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Pravo, jasno objašnjeno.<br>Uz osobni pristup.</h1>
+    </div>
+  </section>
+
+  <section class="statement first">
+    <div class="wrap">
+      <p>Pravo nije uvijek jednostavno. <span>Naše objašnjenje jest.</span></p>
+      <div class="sub">
+        <div class="eyebrow">Odvjetnički ured u Splitu</div>
+        <div>
+          <p class="lead">Pravna podrška bez pritiska i nepotrebne formalnosti. Svaki slučaj je jedinstven, zato Vam u svakom koraku govorimo što možete očekivati.</p>
+          <a class="link" href="#usluge">Pogledajte usluge <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="usluge">
+    <div class="wrap">
+      <div class="shead">
+        <h2>S čime Vam možemo pomoći</h2>
+        <div class="arrows">
+          <button type="button" aria-label="Prethodno" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+          <button type="button" aria-label="Sljedeće" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="cards" id="svc">
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/ugovori.jpg" alt=""></div><div class="cb"><h3>Ugovori</h3><p>Izrada, pregled i pregovaranje ugovora.</p></div></a>
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/nekretnine.jpg" alt=""></div><div class="cb"><h3>Nekretnine</h3><p>Kupoprodaja, najam, etažiranje i uknjižba.</p></div></a>
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/naknada-stete.jpg" alt=""></div><div class="cb"><h3>Naknada štete</h3><p>Prometne nesreće, ozljede na radu i oštećenja imovine.</p></div></a>
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/nasljedno.jpg" alt=""></div><div class="cb"><h3>Nasljedno pravo</h3><p>Ostavinski postupci, oporuke i nužni dio.</p></div></a>
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/poslovno.jpg" alt=""></div><div class="cb"><h3>Poslovno savjetovanje</h3><p>Osnivanje društava, poslovni odnosi i usklađenost.</p></div></a>
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/radno.jpg" alt=""></div><div class="cb"><h3>Radno pravo</h3><p>Ugovori o radu, otkazi i radni sporovi.</p></div></a>
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/obitelj.jpg" alt=""></div><div class="cb"><h3>Brak i obitelj</h3><p>Razvod, skrb o djeci, uzdržavanje i bračna stečevina.</p></div></a>
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/prekrsaji.jpg" alt=""></div><div class="cb"><h3>Prekršaji</h3><p>Obrana i zastupanje pred prekršajnim sudom.</p></div></a>
+        <a class="card" href="#"><div class="ph"><img src="img/usluge/ovrha.jpg" alt=""></div><div class="cb"><h3>Ovrha</h3><p>Naplata potraživanja i zaštita od ovrhe.</p></div></a>
+      </div>
+      <div class="cbar"><i></i></div>
+      <div class="more"><a class="link" href="#kontakt">Opišite svoj slučaj <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="values on-dark">
+    <div class="wrap">
+      <h2>Što nas izdvaja</h2>
+      <div class="vgrid">
+        <div class="val"><h3>Povjerljivost i integritet</h3><p>Sve što podijelite ostaje zaštićeno odvjetničkom tajnom i nikad se ne dijeli bez Vašeg pristanka.</p></div>
+        <div class="val"><h3>Jasni troškovi</h3><p>Na prvom sastanku dobivate procjenu očekivanih troškova. U nekim predmetima moguće je plaćanje po uspjehu.</p></div>
+        <div class="val"><h3>Dostupnost</h3><p>Uživo u Splitu ili putem e-maila, telefona i videopoziva, na hrvatskom i engleskom.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" id="ured">
+    <div class="wrap">
+      <p>Jedna odvjetnica, od prvog razgovora <span>do rješenja.</span></p>
+      <div class="by">Lola Ninčević Ive, odvjetnica</div>
+    </div>
+  </section>
+
+  <section class="profile">
+    <div class="wrap split">
+      <img src="img/ured.jpg" alt="Konzultacije u odvjetničkom uredu">
+      <div>
+        <div class="eyebrow">Odvjetnica</div>
+        <h2>Lola Ninčević Ive</h2>
+        <p class="lead">Ured vodi odvjetnica Lola Ninčević Ive. Klijent zadržava osobni odnos s jednim odvjetnikom od prvog do zadnjeg koraka.</p>
+        <p>U suradnji s mrežom iskusnih samostalnih odvjetnika ured pruža sveobuhvatnu podršku i u složenijim predmetima.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="who facts">
+    <div class="wrap">
+      <div class="grid">
+        <div class="count"><b>2012</b><span>Godina diplome, Pravni fakultet u Splitu</span></div>
+        <div class="count"><b>9</b><span>Područja prava</span></div>
+        <div class="count"><b>2</b><span>Jezika savjetovanja: hrvatski i engleski</span></div>
+      </div>
+      <div class="txt">
+        <div>
+          <p>Gradimo odnos na jasnoj komunikaciji i razumijevanju Vaših potreba. Transparentnost u svakom koraku postupka nije dodatak, već temelj povjerenja.</p>
+          <a class="link" href="#kontakt">Zakažite konzultacije <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="path">
+    <div class="wrap">
+      <h2>Obrazovanje i iskustvo</h2>
+      <div class="tl">
+        <div class="tl-item"><div class="y">2012</div><div class="dot"></div><h4>Pravni fakultet u Splitu</h4><p>Diploma prava.</p></div>
+        <div class="tl-item"><div class="y">Iskustvo</div><div class="dot"></div><h4>Odvjetnički uredi</h4><p>Znanje u širokom spektru pravnih područja.</p></div>
+        <div class="tl-item"><div class="y">Ispit</div><div class="dot"></div><h4>Pravosudni ispit</h4><p>I osnivanje vlastite prakse.</p></div>
+        <div class="tl-item"><div class="y">WIPO</div><div class="dot"></div><h4>Intelektualno vlasništvo</h4><p>Certifikat za zaštitu ideja, inovacija i autorskih djela.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="pitanja">
+    <div class="wrap grid">
+      <div><h2>Česta pitanja</h2></div>
+      <div>
+        <details open><summary>Kada je potrebno angažirati odvjetnika?<span class="pm"></span></summary>
+          <p>Odvjetnik Vam pomaže razumjeti prava, procijeniti šanse za uspjeh i izbjeći pravne greške. Čak i kad se slučaj čini jednostavnim, pravna pomoć može značajno povećati šanse za povoljan ishod.</p></details>
+        <details><summary>Što trebam donijeti na prvi sastanak?<span class="pm"></span></summary>
+          <p>Sve relevantne dokumente: ugovore, korespondenciju, sudske obavijesti i slično. Što više informacija imamo, to brže razumijemo Vaš slučaj.</p></details>
+        <details><summary>Primio/la sam tužbu ili sudski poziv. Što sada?<span class="pm"></span></summary>
+          <p>Javite se odmah zbog rokova. Pomoći ćemo Vam razumjeti navode, savjetovati sljedeće korake i osigurati da ispoštujete sve zakonske rokove.</p></details>
+        <details><summary>Može li se spor riješiti izvan suda?<span class="pm"></span></summary>
+          <p>Da. Pregovori i medijacija često su brži, jeftiniji i manje stresni od sudskog postupka.</p></details>
+        <details><summary>Moram li doći u ured?<span class="pm"></span></summary>
+          <p>Ne nužno. Savjetovanje je moguće putem e-maila, telefona ili videopoziva, na hrvatskom i engleskom jeziku.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="insights" id="clanci">
+    <div class="wrap">
+      <h2>Članci</h2>
+      <div class="igrid">
+        <a class="post" href="#"><div class="ph"><img src="img/justicia.jpg" alt=""></div><div class="body"><div class="meta">Nasljedno pravo · 16.09.2025.</div><h3>Oporuka: vodič kroz pravila, oblike i valjanost</h3></div></a>
+        <a class="post" href="#"><div class="ph"><img src="img/sud.jpg" alt=""></div><div class="body"><div class="meta">Nasljedno pravo · 16.09.2025.</div><h3>Nužni nasljednici i nužni dio: sve što trebate znati</h3></div></a>
+        <a class="post" href="#"><div class="ph"><img src="img/ured.jpg" alt=""></div><div class="body"><div class="meta">Radno pravo · 10.09.2025.</div><h3>Prekršaji protiv radnog zakonodavstva</h3></div></a>
+      </div>
+      <div class="more"><a class="link" href="#">Svi članci <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <h2 class="big">Javite nam se. <span>Rado ćemo pomoći.</span></h2>
+      <p class="lead">Ispričajte nam ukratko o čemu se radi, svojim riječima. Javit ćemo Vam se u najkraćem roku i zajedno ćemo vidjeti koje su Vaše mogućnosti.</p>
+      <form onsubmit="event.preventDefault();this.querySelector('.submit span').textContent='Hvala! Javit ćemo Vam se uskoro (demo)'">
+        <div class="frow">
+          <div class="f"><label for="n">Kako se zovete?</label><input id="n" placeholder="Ime i prezime"></div>
+          <div class="f"><label for="c">Kako da Vas kontaktiramo?</label><input id="c" placeholder="Telefon ili e-pošta"></div>
+        </div>
+        <div class="f"><label for="m">Što se dogodilo? <small>Dovoljno je nekoliko rečenica.</small></label><textarea id="m" placeholder="Npr. dobio/la sam otkaz i nisam siguran/na je li zakonit…"></textarea></div>
+        <div class="fend">
+          <label class="consent"><input type="checkbox"> Pristajem da se moji podaci koriste isključivo za odgovor na ovaj upit. Sve što podijelite zaštićeno je odvjetničkom tajnom.</label>
+          <button class="submit" type="submit"><span>Pošaljite upit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+      <div class="cways">
+        <a class="cway" href="tel:+385989614520"><small>Radije biste nazvali?</small><b>+385 98 961 4520</b></a>
+        <a class="cway" href="mailto:ured.nincevic@gmail.com"><small>Ili pišite izravno</small><b>ured.nincevic@gmail.com</b></a>
+        <div class="cway"><small>Ured u Splitu</small><b>Trg Hrvatske bratske zajednice 3A</b></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><img src="img/logo.png" alt="Odvjetnički ured Ninčević"></a>
+        <h4>Pravna jasnoća<i>.</i><br>Osobni pristup<i>.</i></h4>
+      </div>
+      <div class="col">
+        <a href="tel:+385989614520">+385 98 961 4520</a>
+        <a href="mailto:ured.nincevic@gmail.com">ured.nincevic@gmail.com</a>
+      </div>
+      <div class="col">
+        <span>Trg Hrvatske bratske zajednice 3A</span>
+        <span>21000 Split, Hrvatska</span>
+      </div>
+    </div>
+    <div class="flegal">
+      <span>© 2026 Odvjetnički ured Ninčević</span>
+      <nav><a href="#kontakt">Kontakt</a><a href="#">Privatnost</a><a href="#">Impressum</a><a href="#">LinkedIn</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="mock-badge">Mockup v13</div>
+
+<script>
+  document.querySelectorAll('.nav ul a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+  // carousel usluga (bez animacija, skok po jednu karticu)
+  (()=>{const t=document.getElementById('svc'),btns=document.querySelectorAll('.arrows button'),bar=document.querySelector('.cbar i');
+    const step=()=>t.querySelector('.card').getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap);
+    const upd=()=>{const max=t.scrollWidth-t.clientWidth;btns[0].disabled=t.scrollLeft<=2;btns[1].disabled=t.scrollLeft>=max-2;
+      bar.style.width=(t.clientWidth/t.scrollWidth*100)+'%';bar.style.left=(max?t.scrollLeft/t.scrollWidth*100:0)+'%'};
+    btns.forEach(b=>b.addEventListener('click',()=>{t.scrollBy({left:step()*b.dataset.dir,behavior:'auto'})}));
+    // povlačenje mišem (drag)
+    let down=false,moved=false,x0=0,s0=0;
+    t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=t.scrollLeft});
+    addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>4){moved=true;t.classList.add('dragging')}if(moved)t.scrollLeft=s0-dx});
+    addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){const w=step(),i=Math.round(t.scrollLeft/w);t.classList.remove('dragging');t.scrollLeft=i*w}});
+    t.addEventListener('dragstart',e=>e.preventDefault());
+    t.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+    t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+</script>
+</body>
+</html>

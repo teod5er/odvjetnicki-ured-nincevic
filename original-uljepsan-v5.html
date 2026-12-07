@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odvjetnik Split – Ninčević · pravna jasnoća i osobni pristup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Sadržaj je preuzet 1:1 s originalne naslovnice; mijenja se samo prikaz. */
+  :root{
+    --brown:#6B4A33;
+    --brown-d:#4E3523;
+    --ink:#1F1611;
+    --text:#3B2E25;
+    --muted:#86776B;
+    --line:#E7DFD7;
+    --tint:#F6F2EE;
+    --font:"Inter", system-ui, -apple-system, sans-serif;
+
+    /* skala 1.25, baza 17px */
+    --t-xs:13px; --t-sm:15px; --t-base:17px; --t-md:21px; --t-lg:27px;
+    --t-xl:clamp(30px,3.2vw,42px); --t-2xl:clamp(40px,5vw,68px);
+
+    /* geometrija: 12 stupaca, razmak 24, ritam 8 */
+    --wrap:none; --pad:48px;   /* od ruba do ruba */ --gap:32px; --sec:176px;
+    --kick:24px;   /* oznaka → naslov */ --head:32px;  /* naslov → tekst */ --block:96px; /* naslov sekcije → sadržaj */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:96px}
+  body{font-family:var(--font);font-size:var(--t-base);line-height:1.7;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--brown);color:#fff}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+  section{padding:var(--sec) 0}
+  h1,h2,h3,h4,h5{font-weight:500;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+
+  .kicker{font-size:var(--t-sm);font-weight:500;letter-spacing:0;color:var(--brown);margin-bottom:var(--kick)}
+  .btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;background:var(--ink);color:#fff;font-size:var(--t-sm);font-weight:500}
+  .btn:hover{background:var(--brown)}
+  .btn svg{width:16px;height:16px}
+  .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .btn.line:hover{background:var(--ink);color:#fff}
+  .more{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-sm);font-weight:500;color:var(--brown)}
+  .more svg{width:14px;height:14px}
+  .more:hover{color:var(--ink)}
+
+  /* gornja traka */
+  .topbar{background:var(--ink);color:#d8cfc7;font-size:var(--t-xs)}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+  .topbar .l{display:flex;gap:24px}
+  .topbar a:hover{color:#fff}
+  .topbar .lang{display:flex;gap:12px}
+  .topbar .lang b{color:#fff;font-weight:500}
+
+  /* navigacija */
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .logo img{height:32px;width:auto}
+  .menu{display:flex;list-style:none;gap:32px;font-size:var(--t-sm);font-weight:500;color:var(--ink)}
+  .menu > li{position:relative}
+  .menu > li > a{display:flex;align-items:center;gap:6px;height:80px}
+  .menu > li > a:hover{color:var(--brown)}
+  .menu .caret{width:10px;height:10px}
+  .sub{display:none;position:absolute;top:80px;left:-20px;min-width:260px;list-style:none;background:#fff;border:1px solid var(--line);padding:8px 0}
+  .menu > li:hover .sub,.menu > li:focus-within .sub{display:block}
+  .sub a{display:block;padding:8px 20px;font-weight:400;color:var(--text)}
+  .sub a:hover{background:var(--tint);color:var(--ink)}
+  .burger{display:none;background:none;border:0;width:44px;height:44px;margin-right:-10px;cursor:pointer}
+  .burger span{display:block;width:24px;height:1.5px;background:var(--ink);margin:7px auto}
+
+  /* hero */
+  /* hero: podijeljeni ekran, tekst lijevo, slika desno do ruba; staje u jedan ekran */
+  .hero{padding:0;display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 117px);min-height:600px;max-height:980px}
+  .hero .txt{display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad) var(--block) var(--pad) var(--pad)}
+  .hero h1{font-size:clamp(44px,5vw,88px);max-width:11ch;font-weight:500;letter-spacing:-.045em;line-height:.96}
+  .hero .bottom{max-width:34em}
+  .hero p{font-size:var(--t-base);color:var(--text);margin-bottom:var(--head)}
+  .hero .img{position:relative}
+  .hero .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* o uredu */
+  .about .grid{align-items:start}
+  .about .img{grid-column:1 / span 7}
+  .about .img img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .about .txt{grid-column:9 / span 4}
+  .about h3{font-size:var(--t-xl);margin-bottom:var(--head)}
+  .about p{margin-bottom:var(--head);max-width:34em}
+  .about p a{color:var(--brown);text-decoration:underline;text-underline-offset:3px}
+
+  /* usluge */
+  .services{padding-top:0}
+  .services h3.title{font-size:var(--t-xl);margin-bottom:var(--block);max-width:12ch}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--block) var(--gap)}
+  .card{display:flex;flex-direction:column}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:var(--kick)}
+  .card h4{font-size:var(--t-md);margin-bottom:12px}
+  .card p,.card h4{max-width:28em}
+  .card p{font-size:var(--t-sm);color:var(--muted);flex:1;margin-bottom:var(--kick)}
+
+  /* poziv na kontakt */
+  .cta{background:var(--ink);color:#d8cfc7}
+  .cta .grid{align-items:end}
+  .cta h2{grid-column:1 / span 7;font-size:var(--t-2xl);color:#fff;max-width:14ch}
+  .cta .txt{grid-column:9 / span 4}
+  .cta p{margin-bottom:var(--head)}
+  .cta .btn{background:#fff;color:var(--ink)}
+  .cta .btn:hover{background:var(--brown);color:#fff}
+
+  /* suradnja */
+  .team .grid{align-items:end}
+  .team .img{grid-column:1 / span 5}
+  .team .img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .team .txt{grid-column:7 / span 5}
+  .team h2{font-size:var(--t-xl);margin-bottom:var(--head)}
+  .team p{max-width:34em}
+
+  /* podnožje */
+  footer{border-top:1px solid var(--line)}
+  .fhead{padding:var(--block) 0;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .fhead p{font-size:var(--t-xl);font-weight:500;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+  .fhead a{font-size:var(--t-xl);font-weight:500;color:var(--brown);letter-spacing:-.02em;line-height:1.1}
+  .fhead a:hover{color:var(--ink)}
+  .fgrid{padding:var(--pad) 0 var(--block);border-top:1px solid var(--line)}
+  .fgrid .logo{grid-column:1 / span 3}
+  .fgrid > div{grid-column:span 3}
+  .fgrid h5{font-size:var(--t-xs);font-weight:500;color:var(--muted);margin-bottom:8px;letter-spacing:0}
+  .fgrid a:hover{color:var(--brown)}
+  .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 var(--pad);border-top:1px solid var(--line);font-size:var(--t-xs);color:var(--muted)}
+  .legal a{text-decoration:underline;text-underline-offset:3px}
+
+  .mock-badge{position:fixed;right:16px;bottom:16px;z-index:50;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:8px 12px;font-size:var(--t-xs)}
+
+  @media (max-width:1000px){
+    :root{--pad:32px;--gap:24px;--sec:112px;--block:64px}
+    .menu{display:none}
+    .burger{display:block}
+    .nav.open .menu{display:flex;flex-direction:column;gap:0;position:absolute;top:80px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px var(--pad) 24px}
+    .nav.open .menu > li > a{height:auto;padding:12px 0;font-size:var(--t-md)}
+    .nav.open .sub{display:block;position:static;border:0;padding:0 0 8px 16px;min-width:0}
+    .nav.open .sub a{padding:6px 0}
+    .hero .txt,.hero .img,.about .img,.about .txt,.cta h2,.cta .txt,.team .img,.team .txt{grid-column:1 / -1}
+    .hero{grid-template-columns:1fr;height:auto;max-height:none}
+    .hero .txt{padding:var(--block) var(--pad);gap:var(--block)}
+    .about .grid,.team .grid{row-gap:var(--block)}
+    .hero .img{aspect-ratio:4/3}
+    .cards{grid-template-columns:1fr 1fr}
+    .fgrid .logo,.fgrid > div{grid-column:span 6}
+  }
+  @media (max-width:640px){
+    :root{--pad:20px;--gap:16px;--sec:80px;--block:48px;--kick:16px;--head:24px}
+    .topbar .l a:last-child{display:none}
+    .hero .txt{padding-top:48px}
+    .cards{grid-template-columns:1fr;gap:48px}
+    .fgrid .logo,.fgrid > div{grid-column:1 / -1}
+    .btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="l">
+      <a href="tel:+385989614520">+385989614520</a>
+      <a href="mailto:ured.nincevic@gmail.com">ured.nincevic@gmail.com</a>
+    </div>
+    <div class="lang"><b>HR</b><a href="#">EN</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav" id="nav">
+    <a href="#top" class="logo"><img src="img/original/logo.png" alt="Odvjetnički ured Ninčević"></a>
+    <ul class="menu">
+      <li><a href="#top">Naslovna</a></li>
+      <li><a href="#usluge">Pravne usluge <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5l3 3 3-3"/></svg></a>
+        <ul class="sub">
+          <li><a href="#">Ugovori</a></li>
+          <li><a href="#">Nekretnine</a></li>
+          <li><a href="#">Naknada štete</a></li>
+          <li><a href="#">Nasljedno pravo</a></li>
+          <li><a href="#">Poslovno pravno savjetovanje</a></li>
+          <li><a href="#">Radno pravo</a></li>
+          <li><a href="#">Brak</a></li>
+          <li><a href="#">Prekršaj</a></li>
+          <li><a href="#">Ovrha</a></li>
+        </ul>
+      </li>
+      <li><a href="#ured">Ured <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5l3 3 3-3"/></svg></a>
+        <ul class="sub">
+          <li><a href="#">O nama</a></li>
+          <li><a href="#">Tarifa</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="burger" aria-label="Izbornik" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="txt">
+      <div>
+        <div class="kicker">Odvjetnik Split&nbsp;– Ninčević</div>
+        <h1>Pružamo pravnu jasnoću i osobni pristup.</h1>
+      </div>
+      <div class="bottom">
+        <p>Svaki pravni problem objasnimo jednostavno i razumljivo, tako da u svakom trenutku znate gdje stojite i koji je sljedeći korak. S Vama radimo osobno, od prvog razgovora do rješenja, uz brzu i otvorenu komunikaciju.</p>
+        <a class="btn" href="#kontakt">Pitajte nas <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+    <div class="img"><img src="img/original/Landing-page-main-photo-1-e1732635970987.jpg" alt="Odvjetnik Split – Ninčević"></div>
+  </section>
+
+  <section class="about" id="ured">
+    <div class="wrap grid">
+      <div class="img"><img src="img/original/odvjetnicki-ured-nincevic-split.jpg" alt="Odvjetnički ured Ninčević, Split"></div>
+      <div class="txt">
+        <h2 class="kicker">Odvjetnički ured – Ninčević – Split</h2>
+        <h3>Posvećeni Vašem Uspjehu.</h3>
+        <p>U svijetu stalnih promjena, pravna informiranost je preduvjet uspjeha. Svjesni smo važnosti jasne komunikacije stoga se u našem odvjetničkom uredu zalažemo za brzu, otvorenu i učinkovitu razmjenu informacija. Predano kreiramo i provodimo individualne strategije usklađene s Vašim rokovima i ciljevima, osiguravajući ostvarenje mjerljivih rezultata. Saznajte više <a href="#">o nama</a>.</p>
+        <a class="btn line" href="tel:+38521481011">Obratite nam se s povjerenjem <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="usluge">
+    <div class="wrap">
+      <h3 class="title">Naše pravne usluge</h3>
+      <div class="cards">
+        <article class="card"><img src="img/original/odvjetnik-za-ugovore-split-1.jpg" alt="Ugovori"><h4>Ugovori</h4><p>Izrađujemo, pregledavamo i pregovaramo sve vrste ugovora, osiguravajući da su vaša prava i interesi pravilno zaštićeni kroz jasno definirane uvjete.</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+        <article class="card"><img src="img/original/odvjetnik-za-nekretnine-split.jpg" alt="Nekretnine"><h4>Nekretnine</h4><p>Pružamo stručne pravne usluge za kupoprodaju, najam i etažiranje nekretnina, osiguravajući sigurne transakcije. Obratite nam se za sveobuhvatnu pravnu podršku kroz svaki korak investicije u nekretnine u Hrvatskoj, od pregovora do uknjižbe.</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+        <article class="card"><img src="img/original/odvjetnik-naknada-stete-split-1.jpg" alt="Naknada štete"><h4>Naknada štete</h4><p>Naš pravni tim pomaže vam u ostvarivanju pravične naknade za štete nastale u prometnim nesrećama, ozljedama na radu ili oštećenju imovine. Pratimo vas kroz cijeli postupak, od podnošenja zahtjeva do pregovora s osiguravateljima i sudskih sporova</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+        <article class="card"><img src="img/original/odvjetnik-ostavinska-rasprava-split.jpg" alt="Nasljedno pravo"><h4>Nasljedno pravo</h4><p>Pružamo stručnu pravnu pomoć u ostavinskim raspravama, sastavljanju oporuka i rješavanju nasljednih sporova.</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+        <article class="card"><img src="img/original/poslovno-savjetovanje-split-e1731345906573.jpg" alt="Poslovno pravno savjetovanje"><h4>Poslovno pravno savjetovanje</h4><p>Pružamo stručne pravne usluge za poslovne subjekte, od osnivanja tvrtke do savjetovanja o poslovnim ugovorima i usklađivanju s propisima.</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+        <article class="card"><img src="img/original/odvjetnik-radno-pravo-split.jpg" alt="Radno pravo"><h4>Radno pravo</h4><p>Pružamo stručnu pravnu pomoć za radne sporove, nezakonit otkaz, ugovore o radu i radne dozvole za strance. Naš tim odvjetnika u Splitu osigurava zaštitu vaših prava u svim aspektima radnog prava.</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+        <article class="card"><img src="img/original/odvjetnik-za-razvode-split.jpg" alt="Brak"><h4>Brak</h4><p>Pružamo pravnu pomoć za sporazumni i sudski razvod braka, sastavljanje bračnih i predbračnih ugovora te rješavanje imovinskih odnosa u braku. Riješite svoje bračne odnose brzo i učinkovito uz podršku našeg tima odvjetnika.</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+        <article class="card"><img src="img/original/odvjetnik-za-prekrsaje-split.jpg" alt="Prekršaj"><h4>Prekršaj</h4><p>Riješite prekršajne postupke brzo i bez stresa. Pružamo stručnu pravnu pomoć za sve vrste prekršajnih postupaka, uključujući prometne prekršaje, javni red i mir te gospodarske prekršaje.</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+        <article class="card"><img src="img/original/odvjetnik-za-ovrhu-split.jpg" alt="Ovrha"><h4>Ovrha</h4><p>Pružamo stručnu pravnu pomoć za sve vrste ovršnih postupaka, uključujući ovrhu na plaći, bankovnim računima i nekretninama u Hrvatskoj.</p><a class="more" href="#">Saznaj više <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap grid">
+      <h2>Kontaktirajte odvjetnički ured Ninčević već danas</h2>
+      <div class="txt">
+        <p>Kontaktirajte naš odvjetnički ured već danas i dopustite nam da budemo vaš pouzdani partner u pronalaženju pravih pravnih rješenja za vaš mir. Ovdje smo kako bismo zaštitili vaše interese i pružili stručno vodstvo za sve vaše pravne potrebe.</p>
+        <a class="btn" href="#kontakt">Javite se <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="team">
+    <div class="wrap grid">
+      <div class="img"><img src="img/original/odvjetnik-split-trosak-cijena.jpg" alt="Iskusni i samostalni odvjetnici"></div>
+      <div class="txt">
+        <h4 class="kicker">╼ Iskusni i samostalni odvjetnici</h4>
+        <h2>Najviša razina pravne podrške</h2>
+        <p>U srcu našeg pristupa su kolaboracija i stručnost: naš odvjetnički ured surađuje s iskusnim samostalnim odvjetnicima koji dijele zajedničku predanost pružanju najviše razine pravne podrške. Ova nekonvencionalna struktura omogućava nam da surađujemo na složenim slučajevima, kombiniramo naše ekspertize i pružimo sveobuhvatno pravno savjetovanje, dok istovremeno održavamo osobni pristup i posvećenost specifičnim potrebama svakog klijenta. Suradnja nam omogućava da se međusobno konzultiramo, koristimo kolektivno znanje i iskustvo kako bismo osigurali najbolje moguće ishode za naše klijente.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="fhead">
+      <p>Dobijte odgovore na svoja pitanja</p>
+      <a href="tel:+38521481011">+385 21 481 011</a>
+    </div>
+    <div class="grid fgrid">
+      <a class="logo" href="#top"><img src="img/original/logo.png" alt="Odvjetnički ured Ninčević"></a>
+      <div><h5>Pošaljite nam e-poštu</h5><a href="mailto:ured.nincevic@gmail.com">ured.nincevic@gmail.com</a></div>
+      <div><h5>Nazovite nas</h5><a href="tel:+385989614520">+385989614520</a></div>
+      <div><h5>Adresa ureda</h5><span>Trg Hrvatske bratske zajednice 3A, 21000, Split, Croatia</span></div>
+    </div>
+    <div class="legal">
+      <span>© 2023 Odvjetnicki Ured Nincevic. All Rights Reserved.</span>
+      <span>Powered by <a href="https://www.h1-design.hr">h1 design</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mock-badge">Original · novi dizajn</div>
+
+<script>
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
