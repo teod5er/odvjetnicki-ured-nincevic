@@ -1670,7 +1670,7 @@ THEME_CSS = r"""  /* @tema: bijela pozadina, crna slova, plavi akcent, sivi blok
   }
   /* splash screen u smeđoj paleti */
   body .splash{z-index:1000 !important;background:var(--b8) !important;color:#fff !important}
-  .sp-mk{display:block;width:clamp(48px,5vw,80px);aspect-ratio:90/114;margin-bottom:var(--act);background:var(--b3);-webkit-mask:url(img/znak.svg) center/contain no-repeat;mask:url(img/znak.svg) center/contain no-repeat;
+  .sp-mk{display:block;width:clamp(48px,5vw,80px);aspect-ratio:90/114;margin-bottom:var(--act);background:var(--b3);-webkit-mask:var(--mk) center/contain no-repeat;mask:var(--mk) center/contain no-repeat;
     opacity:0;transform:translateY(16px);animation:spMark .8s cubic-bezier(.16,1,.3,1) .1s forwards}
   body .sp-line span{font-family:'Newsreader',Georgia,serif !important;font-weight:500 !important;letter-spacing:-.02em !important;color:#fff}
   body .splash img.sp-mark{display:none !important}
@@ -1736,7 +1736,7 @@ THEME_CSS = r"""  /* @tema: bijela pozadina, crna slova, plavi akcent, sivi blok
 OLD_MENU_JS = re.compile(r"  // overlay izbornik\n  \(\(\)=>\{const ov=document\.getElementById\('overlay'\).*?\}\)\(\);\n", re.S)
 
 def footer_html(p):
-    home = f"{p}original-uljepsan.html"
+    home = f"{p}index.html"
     return f'''<footer class="ft ft2">
   <div class="wrap">
     <div class="ft2-row">
@@ -1748,10 +1748,10 @@ def footer_html(p):
   </div>
 </footer>'''
 
-def header_html(p, here=None, back="original-uljepsan.html", home=False):
+def header_html(p, here=None, back="index.html", home=False):
     """p = prefiks do korijena mockupa ('' ili '../'); here = 'situacije' | 'kontakt' | slug usluge"""
     cur = lambda k: ' aria-current="page"' if here == k else ""
-    hp = "" if home else f"{p}original-uljepsan.html"
+    hp = "" if home else f"{p}index.html"
     pages = [("Početna", hp + "#top", "home"), ("Pravne usluge", hp + "#usluge", None), ("O uredu", hp + "#ured", None),
              ("Odvjetnica", hp + "#odvjetnica", None), ("Situacije", f"{p}situacije.html", "situacije"),
              ("Lokacija", hp + "#lokacija", None), ("Kontakt", f"{p}kontakt.html", "kontakt")]
@@ -1768,7 +1768,7 @@ def header_html(p, here=None, back="original-uljepsan.html", home=False):
         (f'<div class="dd"><button type="button" class="nav-k nav-dd" aria-expanded="false" aria-controls="navPanel"{mark(k)}>{n}{CHEV}</button>'
          f'<div class="np" id="navPanel" hidden><ul class="dd-list">\n{dd_list}        </ul></div></div>' if k == "usluge"
          else f'<a class="nav-k" href="{h}"{mark(k) if k else ""}>{n}</a>') for n, h, k in main_nav)
-    logo_href = "#top" if home else f"{p}original-uljepsan.html"
+    logo_href = "#top" if home else f"{p}index.html"
     banner = "" if True else f'''<aside class="cta-bar" id="ctaBar" aria-label="Kontakt" hidden>
   <div class="wrap cta-bar-in">
     <div class="cta-bar-txt"><p>Kontaktirajte nas već danas.</p><p class="cta-bar-sub">Pravovremeni savjet čuva rokove i ostavlja više mogućnosti za dobro rješenje.</p></div>
@@ -1918,8 +1918,8 @@ for slug, name, img in SERVICES:
     pick_opts = "".join(f'<option value="{c}.html"{" selected" if c == slug else ""}>{e(n)}</option>' for c, n, _ in SERVICES)
     t = (ORIG / f"{slug}.html").read_text()
     t = patch_css(t)
-    t = HEAD_RE.sub(lambda m: header_html("../", slug, "original-uljepsan.html#usluge"), t, count=1)
-    t = t.replace('      <p class="kicker"><a href="../original-uljepsan.html#usluge">Pravne usluge</a></p>\n', "")
+    t = HEAD_RE.sub(lambda m: header_html("../", slug, "index.html#usluge"), t, count=1)
+    t = t.replace('      <p class="kicker"><a href="../index.html#usluge">Pravne usluge</a></p>\n', "")
     t = t.replace("</style>", OVERLAY_CSS + "</style>", 1)
     i_ = t.rfind("</script>"); t = t[:i_] + TITLE_JS + t[i_:]
     t = re.sub(r"<h1>Odvjetnik za (.+?)</h1>", r'<h1>Odvjetnik za <span class="serif">\1</span></h1>', t, count=1)
@@ -1987,7 +1987,7 @@ base = (MOCK / "usluge" / "ugovori.html").read_text()
 STYLE_HEAD = base[:base.index("</head>")]
 SCRIPT = base[base.index("<script>", base.index("</footer>")):]   # samo skripte iza podnožja
 
-def page(title, p, here, main, extra_css="", body_attr="", extra_js="", back="original-uljepsan.html"):
+def page(title, p, here, main, extra_css="", body_attr="", extra_js="", back="index.html"):
     head = re.sub(r"<title>.*?</title>", f"<title>{e(title)}</title>", STYLE_HEAD)
     if extra_css:
         head = head.replace("</style>", extra_css + "</style>", 1)
@@ -2188,7 +2188,7 @@ main = f'''
 '''
 (MOCK / "en.html").write_text(page("Lawyer in Split – Odvjetnički ured Ninčević", "", "en", main).replace('<html lang="hr">', '<html lang="en">', 1))
 
-home_p = MOCK / "original-uljepsan.html"
+home_p = MOCK / "index.html"
 h = home_p.read_text()
 h = re.sub(r"\n  /\* @izbornik \*/.*?/\* @kraj-izbornika \*/\n", "\n", h, flags=re.S)
 h = h.replace("</style>", OVERLAY_CSS + "</style>", 1)
@@ -2280,7 +2280,7 @@ if 'class="sp-mark"' not in h:
     h = h.replace('  <div class="wrap sp-main">\n', '  <div class="wrap sp-main">\n    <img class="sp-mark" src="img/original/znak.png" alt="" width="90" height="114">\n', 1)
 h = re.sub(r"\n\n+(?=  /\* @izbornik \*/)", "\n", h)  # bez nakupljanja praznih redaka
 home_p.write_text(h)
-for f_ in [MOCK / "original-uljepsan.html", MOCK / "kontakt.html", MOCK / "situacije.html", MOCK / "en.html", *(MOCK / "usluge").glob("**/*.html"), *(MOCK / "situacije").glob("*.html")]:
+for f_ in [MOCK / "index.html", MOCK / "kontakt.html", MOCK / "situacije.html", MOCK / "en.html", *(MOCK / "usluge").glob("**/*.html"), *(MOCK / "situacije").glob("*.html")]:
     s_ = f_.read_text()
     s2_ = re.sub(r'data-bg="#[0-9A-Fa-f]{6}"', 'data-bg="#FFFFFF"', s_).replace(" data-dark", "")
     s2_ = s2_.replace(SANS_OLD, FONT_HEDVIG).replace(FONT_COMM, FONT_HEDVIG).replace(FONT_INTER, FONT_HEDVIG)
