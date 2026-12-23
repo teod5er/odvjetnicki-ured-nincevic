@@ -1730,6 +1730,9 @@ THEME_CSS = r"""  /* @tema: bijela pozadina, crna slova, plavi akcent, sivi blok
   body.scrolled header .logo .lg-t{max-width:0;opacity:0}
   body.scrolled header .logo{gap:0 !important}
   @media (max-width:760px){body header .logo .lg-t{white-space:normal}body.scrolled header .logo .lg-t{white-space:nowrap}}
+  /* izbornik: bez vidljive klizne trake, da se sadržaj (i "Zatvori") ne pomiče kad popis preraste ekran */
+  body .mm{scrollbar-width:none;-ms-overflow-style:none}
+  body .mm::-webkit-scrollbar{display:none}
   /* @kraj-teme */
 """
 # ---------------------------------------------------------------- dijelovi stranice
